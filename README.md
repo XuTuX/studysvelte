@@ -245,3 +245,4 @@ scripts/
 - Pretendard 가변 폰트 로컬 번들 (SIL Open Font License 1.1, 라이선스 전문은 `src/assets/fonts/pretendard/LICENSE.txt`)
 - [Fontsource](https://fontsource.org/) — JetBrains Mono 번들
 - Playwright Core (개발용 브라우저 점검)
+# studysvelte
