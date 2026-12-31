@@ -136,6 +136,11 @@ export default defineConfig({
     ],
     references: [
       {
+        label: 'SvelteKit 정적 빌드 이해',
+        href: '#/build',
+        note: '`npm run build`가 소스를 어떤 정적 파일로 만드는지 그림으로 확인해요.',
+      },
+      {
         label: 'Svelte 첫 컴포넌트',
         href: '#/lesson/svelte-first-component',
         note: '`.svelte` 파일의 생김새가 낯설다면 먼저 짧게 보고 와요.',
@@ -1178,6 +1183,11 @@ npm run preview`,
       },
     ],
     references: [
+      {
+        label: 'SvelteKit 정적 빌드 이해',
+        href: '#/build',
+        note: '`prerender`와 `adapter-static`이 어떤 파일을 만드는지 다시 확인해요.',
+      },
       { label: '학습 기록에서 완료한 단계 돌아보기', href: '#/progress' },
       { label: 'HTML 태그 & Svelte 기본 사전', href: '#/html' },
     ],

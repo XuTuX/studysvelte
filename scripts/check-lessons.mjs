@@ -19,6 +19,7 @@ import {
   chinaTotalLessons,
 } from '../src/lib/data/chinaCourse.js';
 import { chinaCheatsheet } from '../src/lib/data/chinaCheatsheet.js';
+import { staticBuildGuide } from '../src/lib/data/staticBuild.js';
 import { evaluateLessonChecks } from '../src/lib/utils/validation.js';
 import { evaluateSvelteLessonChecks } from '../src/lib/utils/svelteValidation.js';
 import { tracks, allLessons } from '../src/lib/data/courses.js';
@@ -216,6 +217,43 @@ for (const item of chinaCheatsheet.items) {
   }
 }
 console.log(`✓ 중국갈때 만들기 치트시트 (${chinaCheatsheet.items.length} items, ${chinaCheatsheet.categories.length} categories)`);
+
+assert.equal(staticBuildGuide.roles.length, 3, 'static build guide should explain Svelte, SvelteKit, and Vite');
+assert.equal(staticBuildGuide.flow.length, 6, 'static build guide should have six build steps');
+assert.equal(staticBuildGuide.moments.length, 3, 'static build guide should separate dev, build, and deploy');
+assert.ok(staticBuildGuide.faqs.length >= 6, 'static build guide should answer common confusions');
+const buildGuideText = JSON.stringify(staticBuildGuide);
+for (const copy of [
+  'prerender = true',
+  'adapter-static',
+  'build/',
+  'localStorage',
+  'onMount',
+  'npm run build',
+  'npm run preview',
+  'dist/',
+  'Vite 개발 서버',
+]) {
+  if (!buildGuideText.includes(copy)) problem('Static build guide', `missing key explanation: ${copy}`);
+}
+for (const role of staticBuildGuide.roles) {
+  if (!role.id || !role.name || !role.role || !role.text) problem('Static build guide', 'a role card is incomplete');
+}
+for (const step of staticBuildGuide.flow) {
+  if (!step.id || !step.number || !step.title || !step.text) problem('Static build guide', 'a build step is incomplete');
+  if (step.code && (!step.code.label || !step.code.language || !step.code.code)) {
+    problem('Static build guide', `code example in step ${step.id} is incomplete`);
+  }
+}
+for (const fact of staticBuildGuide.project.facts) {
+  if (!fact.title || !fact.text) problem('Static build guide', 'a project fact is incomplete');
+}
+for (const faq of staticBuildGuide.faqs) {
+  if (!faq.question || !faq.answer) problem('Static build guide', 'a FAQ entry is incomplete');
+}
+if (staticBuildGuide.project.runtime.length !== 4) problem('Static build guide', 'runtime flow should have four steps');
+if (staticBuildGuide.verify.steps.length !== 3) problem('Static build guide', 'verification section should have three steps');
+console.log(`✓ 정적 빌드 참고 (${staticBuildGuide.flow.length} build steps, ${staticBuildGuide.faqs.length} FAQ entries)`);
 
 if (failures) {
   console.error(`\n${failures} lesson problem(s) need attention.`);

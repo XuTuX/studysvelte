@@ -6,6 +6,7 @@
     ChartNoAxesColumnIncreasing,
     CircleCheck,
     BookMarked,
+    Workflow,
     X,
     Sparkles,
     Braces,
@@ -27,6 +28,7 @@
     { key: 'home', label: '학습 홈', href: '#/', icon: House },
     { key: 'lesson', label: '이어서 학습', href: '#/', icon: BookOpen },
     { key: 'html', label: 'HTML 사전', href: '#/html', icon: BookMarked },
+    { key: 'build', label: '정적 빌드', href: '#/build', icon: Workflow },
     { key: 'cheatsheet', label: '치트시트', href: '#/cheatsheet', icon: FileText },
     { key: 'progress', label: '학습 기록', href: '#/progress', icon: ChartNoAxesColumnIncreasing },
   ];

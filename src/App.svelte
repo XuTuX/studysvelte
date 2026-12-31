@@ -16,6 +16,7 @@
   import CheatsheetView from './lib/components/CheatsheetView.svelte';
   import ProgressView from './lib/components/ProgressView.svelte';
   import HtmlReferenceView from './lib/components/HtmlReferenceView.svelte';
+  import StaticBuildView from './lib/components/StaticBuildView.svelte';
 
   const DRAFTS_KEY = 'css-han-jogak:drafts:v1';
   const COMPLETED_KEY = 'css-han-jogak:completed:v1';
@@ -51,7 +52,9 @@
       }
     }
 
-    if (raw === 'cheatsheet' || raw === 'progress' || raw === 'html') return { view: raw };
+    if (raw === 'cheatsheet' || raw === 'progress' || raw === 'html' || raw === 'build') {
+      return { view: raw };
+    }
     return { view: 'home' };
   }
 
@@ -328,6 +331,8 @@
       {/key}
     {:else if route.view === 'html'}
       <HtmlReferenceView />
+    {:else if route.view === 'build'}
+      <StaticBuildView />
     {:else if route.view === 'progress'}
       {#key activeTrackId}
         <ProgressView

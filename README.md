@@ -8,6 +8,7 @@
 - **Svelte 트랙** — 첫 컴포넌트부터 할 일 앱 완성까지, 12개 실습 레슨
 - **CSS 트랙** — 선택자와 박스 모델부터 반응형까지, 12개 실습 레슨
 - **HTML 사전** — HTML 태그, 속성, Svelte 문법을 처음부터 자세히 읽는 참고 자료
+- **정적 빌드 참고** — Svelte·SvelteKit·Vite의 역할부터 `build/` 폴더가 만들어지는 흐름까지 설명하는 개념 페이지
 
 ‘중국갈때’ 코스는 **가이드형**이에요. 지금 보고 있는 사이트 안에서 코드를 실행하는 대신, 실제 프로젝트 폴더에서 직접 파일을 만들고, 단계별 할 일을 체크하며 진행합니다. Svelte·CSS 트랙은 기존처럼 브라우저에서 코드를 실제로 컴파일하고 실행합니다.
 
@@ -21,6 +22,7 @@
 - **CSS 12개 실습 레슨** — 선택자, 색과 글자, 박스 모델, Flexbox, Grid, position, 가상 요소, transition, media query, 프로필 카드
 - **실시간 Svelte 실행 미리보기** — 브라우저 안에서 Svelte 컴파일러가 코드를 컴파일하고, 결과를 Shadow DOM 안에 격리해서 보여 줘요. 오류가 나면 원인과 해당 줄을 표시해요
 - **HTML 태그 & Svelte 기본 사전** — `h1`, `p`, `main`, `button`, `label` 같은 태그의 의미부터 `aria-*`, 룬과 블록까지 설명한 긴 참고 문서
+- **정적 빌드 참고** — 소스가 프리렌더와 `adapter-static`을 거쳐 `build/`의 정적 파일이 되는 6단계, 개발·빌드·배포 후의 차이, 체크박스와 `localStorage`가 브라우저에서 동작하는 시점
 - **세 트랙 진행 관리** — 트랙마다 진행률을 따로 계산하고, 완료한 레슨·작성 중인 코드·가이드 할 일을 브라우저에 자동 저장해요
 - **치트시트** — 중국갈때 만들기 15개, Svelte 22개, CSS 24개. 검색, 카테고리 필터, 코드 복사, 연결된 레슨 이동
 - **Pretendard 로컬 폰트** — 외부 CDN이나 Google Fonts 없이 사이트에 번들한 가변 폰트를 쓰고, 작은 글자를 조금 키워 읽기 편하게 다듬었어요
@@ -61,7 +63,7 @@ npm run check
 npm run test:e2e
 ```
 
-`test:lessons`는 중국갈때 8단계의 필수 문구·구성과 치트시트를 확인하고, CSS 12개와 Svelte 12개 레슨의 모든 정답 코드가 체크를 통과하는지, 시작 코드가 이미 전부 통과하지는 않는지, Svelte 파일이 실제로 컴파일되는지 확인합니다.
+`test:lessons`는 중국갈때 8단계의 필수 문구·구성과 치트시트, 정적 빌드 참고 페이지의 설명 구성을 확인하고, CSS 12개와 Svelte 12개 레슨의 모든 정답 코드가 체크를 통과하는지, 시작 코드가 이미 전부 통과하지는 않는지, Svelte 파일이 실제로 컴파일되는지 확인합니다.
 
 `test:e2e`는 실제 브라우저에서 다음을 확인합니다.
 
@@ -73,7 +75,8 @@ npm run test:e2e
 - 세 트랙 전환, 학습 기록 100% 표시, 초기화 대화상자
 - Retina(DPR 2)에서 CSS 미리보기 iframe이 올바른 CSS 픽셀 크기로 렌더링되는지
 - HTML 사전의 Markdown 렌더링, 표 가로 스크롤, 목차 이동이 동작하는지
-- 375px 모바일에서 중국갈때 홈·가이드, Svelte 레슨, 드로어, 세 트랙 전환이 동작하고 가로 넘침이 없는지
+- 정적 빌드 참고 페이지의 역할 카드·빌드 단계·FAQ·코스 링크가 표시되는지
+- 375px 모바일에서 중국갈때 홈·가이드, HTML 사전, 정적 빌드, Svelte 레슨, 드로어, 세 트랙 전환이 동작하고 가로 넘침이 없는지
 
 기본 Chrome 경로는 macOS용(`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`)입니다. 다른 환경에서는 환경 변수로 지정하세요.
 
@@ -120,6 +123,20 @@ CHROME_PATH="/path/to/chrome" BASE_URL="http://127.0.0.1:5173" npm run test:e2e
 
 사이드바의 **HTML 사전**에서 HTML 태그와 Svelte 문법을 한 문서로 읽을 수 있어요. 원본은 [docs/html-svelte-basics.md](docs/html-svelte-basics.md)이고, 사이트에서는 그 파일을 Markdown으로 렌더링합니다.
 
+### 정적 빌드 참고
+
+사이드바의 **정적 빌드**에서 [정적 빌드 참고 페이지](src/lib/components/StaticBuildView.svelte)를 열 수 있어요. 중국갈때 1단계와 8단계의 참고 자료에서도 연결됩니다.
+
+- Svelte, SvelteKit, Vite가 각각 맡는 역할
+- 소스 파일이 컴파일·프리렌더·번들·어댑터를 거쳐 `build/`로 가는 6단계
+- `npm run dev`, `npm run build`, `npm run preview`, 배포 후에 무엇이 실행되는지
+- `build/index.html`에 들어가는 내용과, JavaScript·`onMount`·localStorage로 체크 상태가 살아나는 순서
+- `build/`를 직접 고치면 안 되는 이유, 학습 사이트의 `dist/`와 중국갈때의 `build/` 차이
+
+페이지 내용은 [staticBuild.js](src/lib/data/staticBuild.js)에 정리되어 있습니다.
+
+![정적 빌드 참고 페이지](docs/static-build.png)
+
 ## 프로젝트 구조
 
 ```text
@@ -138,6 +155,7 @@ src/
    │  ├─ courses.js               # 중국갈때/Svelte/CSS 트랙 메타데이터와 조회 헬퍼
    │  ├─ chinaCourse.js           # 중국갈때 8단계 가이드 콘텐츠와 코드 예시
    │  ├─ chinaCheatsheet.js       # 중국갈때 만들기 치트시트 15개
+   │  ├─ staticBuild.js           # SvelteKit 정적 빌드 참고 설명과 FAQ
    │  ├─ svelteLessons.js         # Svelte 12개 레슨 + 파일별 시작/정답 코드 + 체크
    │  ├─ lessons.js               # CSS 12개 레슨 + 체크
    │  ├─ svelteCheatsheet.js      # Svelte 치트시트 22개
@@ -159,15 +177,17 @@ src/
       ├─ CheatsheetView.svelte
       ├─ ProgressView.svelte
       ├─ HtmlReferenceView.svelte # Markdown 기반 HTML 사전
+      ├─ StaticBuildView.svelte   # 정적 빌드 참고 페이지
       ├─ ConfirmDialog.svelte     # 네이티브 <dialog>
       └─ RichText.svelte          # 인라인 코드가 섞인 문장 렌더링
 docs/
 ├─ home.png
 ├─ lesson.png
 ├─ mobile.png
+├─ static-build.png
 └─ html-svelte-basics.md          # HTML 사전 원본
 scripts/
-├─ check-lessons.mjs              # 세 트랙 데이터/정답 검증
+├─ check-lessons.mjs              # 세 트랙과 참고 자료 검증
 └─ e2e.mjs                        # Playwright(Chrome) 전체 흐름 테스트
 ```
 

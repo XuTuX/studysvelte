@@ -6,6 +6,7 @@ import { chromium } from 'playwright-core';
 import { lessons as cssLessons } from '../src/lib/data/lessons.js';
 import { svelteLessons } from '../src/lib/data/svelteLessons.js';
 import { chinaLessons } from '../src/lib/data/chinaCourse.js';
+import { staticBuildGuide } from '../src/lib/data/staticBuild.js';
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5173';
 const CHROME_PATH =
@@ -503,6 +504,25 @@ assert.ok(htmlHeadingBox && htmlHeadingBox.y > -20 && htmlHeadingBox.y < 500);
 await expectNoHorizontalOverflow(page, 'html reference');
 await page.screenshot({ path: path.join(SHOTS, 'html-reference.png') });
 
+step('정적 빌드: Svelte·SvelteKit·Vite의 역할과 build 흐름');
+await page.locator('.rail-nav a').filter({ hasText: '정적 빌드' }).click();
+await page.locator('.build-head h1').waitFor();
+assert.match(await page.locator('.build-head h1').innerText(), /SvelteKit은 어떻게 정적 파일이 될까/);
+assert.equal((await page.locator('.rail-nav a.active').innerText()).trim(), '정적 빌드');
+assert.equal(await page.locator('.role-card').count(), staticBuildGuide.roles.length);
+assert.equal(await page.locator('.flow-step').count(), staticBuildGuide.flow.length);
+assert.equal(await page.locator('.moment-card').count(), staticBuildGuide.moments.length);
+assert.equal(await page.locator('.fact-card').count(), staticBuildGuide.project.facts.length);
+assert.equal(await page.locator('.faq-item').count(), staticBuildGuide.faqs.length);
+assert.match(await page.locator('.summary-banner').innerText(), /build\//);
+assert.match(await page.locator('.project-section').innerText(), /onMount/);
+assert.equal(await page.locator('.next-actions a').first().getAttribute('href'), '#/lesson/china-setup');
+assert.equal(await page.locator('.next-actions a').last().getAttribute('href'), '#/lesson/china-launch');
+await page.locator('.faq-item').first().locator('summary').click();
+assert.equal(await page.locator('.faq-item').first().getAttribute('open'), '');
+await expectNoHorizontalOverflow(page, 'static build reference');
+await page.screenshot({ path: path.join(SHOTS, 'static-build-reference.png'), fullPage: true });
+
 step('Retina(DPR 2): CSS 미리보기 iframe 배율 확인');
 const retinaContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
 const retinaPage = await retinaContext.newPage();
@@ -522,7 +542,7 @@ await retinaPage.waitForTimeout(350);
 assert.equal(await retinaFrame.locator('.feature').evaluate((element) => getComputedStyle(element).flexDirection), 'column');
 await retinaContext.close();
 
-step('모바일(375px): 중국갈때 가이드, HTML 사전, Svelte 레슨, 드로어, 세 트랙 전환, 가로 넘침 없음');
+step('모바일(375px): 중국갈때 가이드, HTML 사전, 정적 빌드, Svelte 레슨, 드로어, 세 트랙 전환, 가로 넘침 없음');
 const mobileContext = await browser.newContext({
   viewport: { width: 375, height: 812 },
   deviceScaleFactor: 2,
@@ -584,6 +604,16 @@ assert.match(await mobilePage.locator('.toc-mobile summary').innerText(), /목�
 await expectNoHorizontalOverflow(mobilePage, 'mobile html reference');
 await mobilePage.screenshot({ path: path.join(SHOTS, 'mobile-html-reference.png') });
 
+await mobilePage.goto(`${BASE_URL}/?e2e=mobile-build#/build`, { waitUntil: 'networkidle' });
+await mobilePage.locator('.build-head h1').waitFor();
+await mobilePage.waitForTimeout(350);
+assert.equal(await mobilePage.locator('.flow-step').count(), 6);
+assert.match(await mobilePage.locator('.scope-note').innerText(), /중국갈때/);
+await mobilePage.locator('.faq-item').first().locator('summary').click();
+assert.equal(await mobilePage.locator('.faq-item').first().getAttribute('open'), '');
+await expectNoHorizontalOverflow(mobilePage, 'mobile static build reference');
+await mobilePage.screenshot({ path: path.join(SHOTS, 'mobile-static-build.png') });
+
 await mobilePage.goto(`${BASE_URL}/?e2e=mobile-lesson#/lesson/svelte-state`, { waitUntil: 'domcontentloaded' });
 await mobilePage.locator('.lesson-head h1').filter({ hasText: '$state' }).waitFor();
 await waitForSveltePreview(mobilePage);
@@ -616,4 +646,4 @@ assert.deepEqual(mobileErrors, [], `browser errors on mobile: ${mobileErrors.joi
 
 await context.close();
 await browser.close();
-console.log('\nAll China project + Svelte + CSS browser checks passed.');
+console.log('\nAll China project + Svelte + CSS + reference browser checks passed.');
